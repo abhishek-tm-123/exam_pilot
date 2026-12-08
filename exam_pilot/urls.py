@@ -23,7 +23,7 @@ from assessment_management.views import AssessmentListCreateView,AssessmentRetri
 
 from questions_management.views import QuestionCreateView,QuestionRetrieveUpdateDeleteView
 
-from submission_management.views import SubmissionStartView,SubmissionEndView,SubmissionListView
+from submission_management.views import SubmissionStartView,SubmissionEndView,SubmissionListView,StudentResultView
 
 from answer_management.views import AnswerCreateView,AnswerEvaluateView
 
@@ -51,4 +51,6 @@ urlpatterns = [
     #answer
     path("submission/<int:sub_id>/question/<int:q_id>/answer/", AnswerCreateView.as_view()),
     path('answer/<int:pk>/evaluate/',AnswerEvaluateView.as_view()),
+    #result
+    path('submission/<int:pk>/result/',StudentResultView.as_view()),
 ]

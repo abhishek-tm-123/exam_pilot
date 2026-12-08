@@ -5,7 +5,7 @@ from rest_framework.generics import CreateAPIView,ListAPIView,UpdateAPIView,Retr
 
 from rest_framework import authentication,permissions
 
-from submission_management.serializers import SubmissionSerializer
+from submission_management.serializers import SubmissionSerializer,SubmissionResultSerializer
 from submission_management.models import Submission
 
 from assessment_management.models import Assessment
@@ -59,4 +59,21 @@ class SubmissionListView(ListAPIView):
         return Submission.objects.filter(assessment=self.kwargs.get("pk"),assessment__faculty=self.request.user)
     
 
+class StudentResultView(RetrieveAPIView):
+
+    authentication_classes = [
+        authentication.TokenAuthentication
+    ]
+
+    permission_classes = [
+        permissions.IsAuthenticated
+    ]
+
+    serializer_class = SubmissionResultSerializer
+
+    def get_queryset(self):
+        return Submission.objects.filter(
+            student=self.request.user,
+            status="Completed"
+        )
     
