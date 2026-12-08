@@ -5,3 +5,13 @@ class IsOwner(BasePermission):
         return obj.faculty == request.user 
     
     
+class IsFaculty(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.role == "faculty"
+    
+    
+class IsSubmissionOwner(BasePermission):
+
+    def has_object_permission(self, request, view, obj):
+
+        return obj.student == request.user

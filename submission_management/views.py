@@ -10,7 +10,7 @@ from submission_management.models import Submission
 
 from assessment_management.models import Assessment
 
-from accounts.permissions import IsOwner
+from accounts.permissions import IsSubmissionOwner,IsFaculty
 
 from datetime import datetime
 # Create your views here.
@@ -34,7 +34,7 @@ class SubmissionStartView(CreateAPIView):
 class SubmissionEndView(UpdateAPIView):
     authentication_classes = [authentication.TokenAuthentication]
     
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsSubmissionOwner]
     
     serializer_class = SubmissionSerializer
     
@@ -46,5 +46,17 @@ class SubmissionEndView(UpdateAPIView):
         serializer.save(status="Completed",submitted_at=datetime.now())
         
         
+
+class SubmissionListView(ListAPIView):
     
+    authentication_classes = [authentication.TokenAuthentication]
+        
+    permission_classes = [IsFaculty]
+    
+    serializer_class = SubmissionSerializer
+    
+    def get_queryset(self):
+        return Submission.objects.filter(assessment=self.kwargs.get("pk"),assessment__faculty=self.request.user)
+    
+
     

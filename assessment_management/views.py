@@ -3,7 +3,7 @@ from django.shortcuts import render,get_object_or_404
 from assessment_management.models import Assessment
 from assessment_management.serializers import AssessmentSerializer
 
-from accounts.permissions import IsOwner
+from accounts.permissions import IsOwner,IsFaculty
 
 
 from rest_framework.views import APIView
@@ -16,7 +16,7 @@ from datetime import datetime,timedelta
 
 class AssessmentListCreateView(APIView):
     authentication_classes=[authentication.TokenAuthentication]
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsFaculty]
     
     def get(self,request):
         qs = Assessment.objects.filter(faculty=request.user)

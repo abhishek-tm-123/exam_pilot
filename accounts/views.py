@@ -1,12 +1,12 @@
 from django.shortcuts import render
 
-from rest_framework.generics import CreateAPIView
+from rest_framework.generics import CreateAPIView,RetrieveAPIView,UpdateAPIView,DestroyAPIView
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import authentication,permissions
 
-from accounts.serializers import FacultySerializer,FacultyProfileSerializer
-from accounts.models import FacultyProfile
+from accounts.serializers import FacultySerializer,FacultyProfileSerializer,StudentSerializer,StudentProfileSerialier
+from accounts.models import FacultyProfile,StudentProfile
 
 # Create your views here.
 
@@ -36,3 +36,18 @@ class FacultyProfileRetrieveUpdateView(APIView):
             return Response(serializer_instance.data)
         else:
             return Response(serializer_instance.errors)
+        
+class StudentSignUpView(CreateAPIView):
+    
+    serializer_class = StudentSerializer
+    
+class StudentProfileRetrieveUpdateDeletView(RetrieveAPIView,UpdateAPIView,DestroyAPIView):
+    
+    authentication_classes = [authentication.TokenAuthentication]
+    
+    permission_classes = [permissions.IsAuthenticated]
+    
+    serializer_class = StudentProfileSerialier
+    
+    def get_object(self):
+        return StudentProfile.objects.get(user=self.request.user)

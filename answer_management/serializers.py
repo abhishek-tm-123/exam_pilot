@@ -16,5 +16,23 @@ class AnswerSerializer(serializers.ModelSerializer):
             "mark",
             "remark",
             "created_at",
-            "updated_at"
+            "updated_at",
+            "submission",
+            "question"
+        ]
+
+class EvaluateSerializer(serializers.ModelSerializer):
+    
+    class Meta:
+        model = Answer
+        
+        fields = "__all__"
+        
+        read_only_fields = [
+            "id",
+            "answer_text",
+            "created_at",
+            "updated_at",
+            "submission",
+            "question"
         ]

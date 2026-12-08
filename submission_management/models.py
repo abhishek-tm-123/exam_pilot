@@ -33,6 +33,8 @@ class Submission(models.Model):
         null=True,
         blank=True
     )
+    class Meta:
+        unique_together = ["student","assessment"]
 
     def __str__(self):
         return f"{self.student.username} - {self.assessment}"
