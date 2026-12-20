@@ -25,6 +25,8 @@ class Question(models.Model):
     
     sample_output = models.CharField(max_length=220,null=True)
     
+    max_mark = models.FloatField()
+    
     created_at = models.DateTimeField(auto_now_add=True)
     
     updated_at = models.DateTimeField(auto_now=True)

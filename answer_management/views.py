@@ -12,6 +12,8 @@ from questions_management.models import Question
 
 from accounts.permissions import IsFaculty
 
+from services.ai import evaluate_answer
+
 
 class AnswerCreateView(CreateAPIView):
 
@@ -70,4 +72,24 @@ class AnswerEvaluateView(RetrieveAPIView,UpdateAPIView):
         return Answer.objects.filter(submission__assessment__faculty = self.request.user)
     
     
+class AnswerAiEvaluateView(RetrieveAPIView,UpdateAPIView):
+    
+    authentication_classes = [authentication.TokenAuthentication]
+    
+    permission_classes = [IsFaculty]
+    
+    serializer_class = EvaluateSerializer
+    
+    def get_queryset(self):
+        return Answer.objects.filter(submission__assessment__faculty = self.request.user)
+    
+    
+    def perform_update(self, serializer):
         
+        answer = self.get_object()
+        
+        question = answer.question
+        
+        result = evaluate_answer(question=question,answer=answer)
+        
+        serializer.save(mark=result.get("mark"),remark=result.get("remark"))

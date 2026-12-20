@@ -5,12 +5,20 @@ from assessment_management.models import Assessment
 from questions_management.models import Question
 from questions_management.serializers import QuestionSerializer
 
+from submission_management.models import Submission
+from submission_management.serializers import SubmissionSerializer
+
 from datetime import datetime
 
 class AssessmentSerializer(serializers.ModelSerializer):
     question_count = serializers.SerializerMethodField(read_only=True)
     
     questions = serializers.SerializerMethodField(read_only=True)
+    
+    submission_count = serializers.SerializerMethodField(read_only=True)
+    
+    submissions = serializers.SerializerMethodField(read_only=True)
+    
     
     class Meta:
         model = Assessment
@@ -23,6 +31,14 @@ class AssessmentSerializer(serializers.ModelSerializer):
     def get_questions(self,obj):
         qs = Question.objects.filter(assessment = obj)
         serializer_instance = QuestionSerializer(qs,many=True)
+        return serializer_instance.data
+    
+    def get_submission_count(self,obj):
+        return Submission.objects.filter(assessment = obj).count()
+    
+    def get_submissions(self,obj):
+        qs = Submission.objects.filter(assessment = obj)
+        serializer_instance = SubmissionSerializer(qs,many=True)
         return serializer_instance.data
         
     def validate(self,validated_data):
